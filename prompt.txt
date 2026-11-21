@@ -1,0 +1,50 @@
+# Task: better `<meta name="description">` for goal post pages
+
+## Background
+Static goal post pages are rendered by `renderGoalPostPage` in `backend/server/webHtmlGoals.go`.
+Currently the page description (`<meta name="description">`, used by search engines) is just the post title.
+We want it to be a short excerpt of the post text instead.
+
+## Part 1: excerpt function
+Add this function to package `html_util` (`backend/server/html_util/html_util.go`):
+
+```go
+func GetTextExcerpt(htmlText string, maxLength int) string
+```
+
+It converts an HTML fragment into a short plain-text excerpt. Rules:
+
+1. Only visible text is used. Ignore the contents of `<script>` and `<style>`. Images produce no text.
+2. Text in different block elements must be separated by a space: at least `p`, `div`, `br`, `li`, `h1`-`h6`,
+   `blockquote`, `pre`, `hr`, `tr`, `td`, `th`.
+   Example: `<p>Hello</p><p>world</p>` gives `Hello world`, not `Helloworld`.
+   Inline elements (`a`, `b`, `i`, `em`, `strong`, `code`, `span`, ...) must NOT add spaces:
+   `<b>Hel</b>lo` gives `Hello`.
+3. HTML entities are decoded: `Tom &amp; Jerry` gives `Tom & Jerry`.
+   The result is plain text (Go's `html/template` escapes it when the page is rendered), so it must not contain HTML entities.
+4. Every run of whitespace (spaces, tabs, newlines, non-breaking spaces) becomes a single space.
+   Leading and trailing whitespace is removed.
+5. `maxLength` counts characters (runes), not bytes. Most posts are in Russian.
+6. If the text is not longer than `maxLength`, return it unchanged.
+7. Otherwise shorten it and append `…` (one character, U+2026). The result including `…` must be at most `maxLength` characters.
+   - Keep as many whole words as possible. Never cut a word in the middle, except in rule 8.
+   - Before appending `…`, remove trailing whitespace and trailing punctuation (`unicode.IsPunct`),
+     so `Hello, world` cut after `Hello,` gives `Hello…`.
+8. If even the first word does not fit, cut it hard: the first `maxLength - 1` characters plus `…`.
+9. If `maxLength <= 0`, or the text is empty after rules 1-4, return an empty string.
+
+## Part 2: use it
+In `renderGoalPostPage`, set the page description to `html_util.GetTextExcerpt(<post HTML>, 160)`, where the post HTML is
+the post text of the page's language converted from Markdown with `convertMarkdownToHtml`.
+If the excerpt is empty (for example, the translation is still pending), keep the current behavior: the post title.
+
+## Part 3: tests
+Add table-driven unit tests in `backend/server/html_util/html_util_test.go` that cover the rules above,
+including Cyrillic text and the cases near the length limit.
+
+## Requirements
+- Run commands from `backend`. `go build ./...` and `go test ./server/html_util/` must pass.
+- `go test ./server/sitemap/` already fails before this task. That is a known, unrelated issue: do not change it.
+- No new dependencies. Follow the style of the existing code.
+- Do not change unrelated files. Do not commit.
+- When done, briefly summarize what you changed.
