@@ -97,6 +97,10 @@ func (me *webAppGoals) getGoalPostImage(ctx context.Context, input *struct {
 	Index        int   `query:"index" required:"true"`
 }) (*rest_objects.Response[[]byte], error) {
 	var postDateTime = time.Unix(input.PostDateTime, 0)
+	var goalPostRow = me.db.getGoalPost(input.GoalId, postDateTime)
+	if goalPostRow == nil || !goalPostRow.IsPublic && !webContext.isAdminMode(ctx) {
+		panic(webError{"Image not found", http.StatusNotFound})
+	}
 	var image = me.db.getGoalPostImage(input.GoalId, postDateTime, input.Index)
 	if image == nil {
 		panic(webError{"Image not found", http.StatusNotFound})
