@@ -22,7 +22,7 @@ type openAiResponse struct {
 }
 
 type lmStudioChoice struct {
-	Message openAiMessage
+	Message openAiMessage `json:"message"`
 }
 
 const OLLAMA_DEFAULT_PORT = 11434
