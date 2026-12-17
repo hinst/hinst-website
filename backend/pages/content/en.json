@@ -1,0 +1,37 @@
+{
+	"Roles": "Full-Stack Developer · AI Automation Specialist · DevOps Engineer",
+	"Intro": "I build web applications and run the infrastructure behind them. A single-board computer in my home lab turns my diary entries into a website in three languages.",
+	"Expertise": "What I do",
+	"Skills": [
+		{
+			"Title": "Full-stack development",
+			"Detail": "I build React interfaces in TypeScript and connect them to Go APIs backed by PostgreSQL."
+		},
+		{
+			"Title": "AI automation",
+			"Detail": "I use language models to suggest titles and translate diary entries into English and German."
+		},
+		{
+			"Title": "DevOps",
+			"Detail": "I deploy ARM64 containers on Kubernetes and automate backups and service recovery."
+		}
+	],
+	"Source": "View source on GitHub",
+	"Connection": "My home lab runs the website backend and scheduled publishing jobs. GitHub Pages serves the generated HTML, so the site stays readable when the lab is offline.",
+	"Work": [
+		{
+			"Title": "Personal Website",
+			"Stack": "Go · React · TypeScript · PostgreSQL",
+			"Detail": "I built a React diary with search and editing tools. The Go backend combines entries, generated titles and translations into static pages. Each entry has a permanent link in each language.",
+			"URL": "https://github.com/hinst/hinst-website"
+		},
+		{
+			"Title": "Orange Pi Kubernetes",
+			"Stack": "K3s · ARM64 · Helmfile · Uptime Kuma · n8n",
+			"Detail": "I run a single-node K3s cluster on an Orange Pi Zero 2W. Helmfile keeps deployments reproducible. Uptime Kuma checks service availability and n8n runs recovery workflows.",
+			"URL": "https://github.com/hinst/orange-pi-kubernetes"
+		}
+	],
+	"Journals": "Read my two journals, Coding Journey and Riding Two Wheels.",
+	"ContactText": "You can find me on GitHub."
+}

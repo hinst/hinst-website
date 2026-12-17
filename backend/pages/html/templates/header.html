@@ -1,13 +1,14 @@
 {{define "menu-button"}}
 <button
 	id="{{.Id}}"
+	aria-label="{{.Data.Menu}}"
 	type="button"
 	class="ms-btn ms-rounded ms-primary ms-outline hover-outline"
 	style="width: 40px; height: 40px"
 >
 	<div
 		style="width: 24px; height: 24px; border-radius: 50%; transform: translate(-10px, 0px)"
-		alt="settings"
+		aria-hidden="true"
 	>
 		{{.Data.MenuSvg}}
 	</div>
@@ -15,13 +16,13 @@
 {{end}}
 <!---->
 {{define "favicon-link"}}
-<a href="{{if or .WebPath .LangPath}}{{.WebPath}}{{.LangPath}}{{else}}/{{end}}">
+<a href="{{.WebPath}}{{.LangPath}}/">
 	<img
 		src="{{.WebPath}}/static/images/favicon.png"
 		width="42"
 		height="42"
 		style="width: 42px; height: 42px; border-radius: 50%; margin-left: 5px"
-		alt="icon"
+		alt="{{.Home}}"
 		class="hover-outline"
 	/>
 </a>
@@ -30,6 +31,7 @@
 <div style="display: flex; align-items: center; max-width: 100%">
 	<div
 		id="hamburger-menu-popup"
+		inert
 		class="ms-bg-light ms-border-main"
 		style="
 			opacity: 0;
@@ -67,17 +69,27 @@
 					width: 160px;
 				"
 			>
-				<a class="ms-btn ms-outline" href="{{if .WebPath}}{{.WebPath}}{{else}}/{{end}}">
-					English
-				</a>
-				<a class="ms-btn ms-outline" href="{{.WebPath}}/de"> German </a>
-				<a class="ms-btn ms-outline" href="{{.WebPath}}/ru"> Russian </a>
+				<a class="ms-btn ms-outline" href="{{.WebPath}}{{.LangPath}}/">{{.Home}}</a>
+				<a class="ms-btn ms-outline" href="{{.WebPath}}{{.LangPath}}/#projects">{{.Projects}}</a>
+				<a class="ms-btn ms-outline" href="{{.WebPath}}{{.LangPath}}/diary/">{{.Diary}}</a>
+				<a class="ms-btn ms-outline" href="{{.WebPath}}{{.LangPath}}/#contact">{{.Contact}}</a>
+				<hr />
+				<a class="ms-btn ms-outline" hreflang="en" href="{{.WebPath}}{{.Path}}">English</a>
+				<a class="ms-btn ms-outline" hreflang="de" href="{{.WebPath}}/de{{.Path}}">Deutsch</a>
+				<a class="ms-btn ms-outline" hreflang="ru" href="{{.WebPath}}/ru{{.Path}}">Русский</a>
 			</div>
 		</div>
 	</div>
 	{{template "menu-button" dict "Id" "hamburger-menu-button" "Data" .}}
 	<!---->
 	{{template "favicon-link" .}}
+	{{if eq .Path "/"}}
+	<nav class="profile-links">
+		<a href="#projects">{{.Projects}}</a>
+		<a href="{{.WebPath}}{{.LangPath}}/diary/">{{.Diary}}</a>
+		<a href="#contact">{{.Contact}}</a>
+	</nav>
+	{{else}}
 	<div
 		style="
 			margin-left: 10px;
@@ -91,7 +103,9 @@
 		"
 	>
 		<b style="text-wrap: nowrap; text-overflow: ellipsis; overflow-y: clip">
-			Programmer's Diary
+			{{if eq .Path "/diary/"}}Alexander Savinykh{{else}}
+			<a href="{{.WebPath}}{{.LangPath}}/diary/">Alexander Savinykh · {{.Diary}}</a>
+			{{end}}
 		</b>
 		<h1
 			style="
@@ -106,4 +120,5 @@
 			{{.Title}}
 		</h1>
 	</div>
+	{{end}}
 </div>

@@ -20,7 +20,10 @@ function updateHamburgerMenuVisibility() {
 		console.error('Hamburger menu elements are missing found');
 		return;
 	}
+	hamburgerMenuPopup.inert = !hamburgerMenuVisible;
+	hamburgerMenuButton.setAttribute('aria-expanded', String(hamburgerMenuVisible));
 	if (hamburgerMenuVisible) {
+		hamburgerMenuButtonInner.focus({ preventScroll: true });
 		hamburgerMenuPopup.style.transform = 'translate(0,0)';
 		hamburgerMenuPopup.style.opacity = '1';
 		hamburgerMenuPopup.classList.add('ms-box-shadow');
@@ -35,25 +38,23 @@ function updateHamburgerMenuVisibility() {
 
 function initializeHamburgerMenu() {
 	function toggle() {
-		console.log('Hamburger menu button clicked');
 		hamburgerMenuVisible = !hamburgerMenuVisible;
 		updateHamburgerMenuVisibility();
+		if (!hamburgerMenuVisible) hamburgerMenuButton.focus();
 	}
 	hamburgerMenuButton.onclick = toggle;
 	hamburgerMenuButtonInner.onclick = toggle;
+	hamburgerMenuPopup.onclick = event => {
+		if (event.target instanceof Element && event.target.closest('a')) toggle();
+	};
+	document.addEventListener('keydown', event => {
+		if (event.key === 'Escape' && hamburgerMenuVisible) toggle();
+	});
 }
 
 function highlightCurrentLanguage() {
-	const links = hamburgerMenuPopup.getElementsByTagName('a');
-	let lastLink: HTMLAnchorElement | null = null;
-	for (const link of links) {
-		const href = link.getAttribute('href') || '';
-		if (window.location.pathname.startsWith(href)) lastLink = link;
-	}
-	if (lastLink) {
-		lastLink.classList.remove('ms-outline');
-		lastLink.classList.add('ms-primary');
-	}
+	const link = hamburgerMenuPopup.querySelector(`a[hreflang="${document.documentElement.lang}"]`);
+	link?.classList.replace('ms-outline', 'ms-primary');
 }
 
 export function main() {

@@ -1,0 +1,49 @@
+<main class="profile">
+	<header>
+		<img src="{{.WebPath}}/static/images/favicon.png" width="128" height="128" alt="" />
+		<div>
+			<h1>Alexander Savinykh</h1>
+			<strong>{{.Roles}}</strong>
+			<p>{{.Intro}}</p>
+		</div>
+	</header>
+
+	<section>
+		<h2>{{.Expertise}}</h2>
+		<div class="skills">
+			{{range .Skills}}
+			<div>
+				<h3>{{.Title}}</h3>
+				<p>{{.Detail}}</p>
+			</div>
+			{{end}}
+		</div>
+	</section>
+
+	<section id="projects">
+		<h2>{{.Projects}}</h2>
+		<p>{{.Connection}}</p>
+		<div class="projects">
+			{{range .Work}}
+			<article class="ms-card ms-border ms-bg-light">
+				<h3>{{.Title}}</h3>
+				<small>{{.Stack}}</small>
+				<p>{{.Detail}}</p>
+				<a href="{{.URL}}" class="ms-btn ms-outline" aria-label="{{$.Source}} · {{.Title}}">{{$.Source}} ↗</a>
+			</article>
+			{{end}}
+		</div>
+	</section>
+
+	<footer>
+		<section id="contact">
+			<h2>{{.Contact}}</h2>
+			<p>{{.ContactText}}</p>
+			<a href="https://github.com/hinst">GitHub · @hinst ↗</a>
+		</section>
+		<section>
+			<h2><a href="{{.WebPath}}{{.LangPath}}/diary/">{{.Diary}} →</a></h2>
+			<p>{{.Journals}}</p>
+		</section>
+	</footer>
+</main>

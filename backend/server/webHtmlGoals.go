@@ -1,12 +1,14 @@
 package server
 
 import (
+	"fmt"
 	"html/template"
 	"sync/atomic"
 	"time"
 
 	"github.com/hinst/go-gophers"
 	"github.com/hinst/hinst-website/server/base"
+	"github.com/hinst/hinst-website/server/db_objects"
 	"github.com/hinst/hinst-website/server/page_data"
 	"golang.org/x/text/language"
 )
@@ -17,8 +19,22 @@ type webHtmlGoals struct {
 	elementId atomic.Int64
 }
 
-func (me *webHtmlGoals) renderHomePage(lang language.Tag) string {
-	var goalRecords = me.db.getGoals()
+func (me *webHtmlGoals) renderProfilePage(lang language.Tag) string {
+	path := webStaticGoals{}.getLanguagePath(lang)
+	var profile page_data.Profile
+	gophers.ReadJsonFile("pages/content/"+lang.String()+".json", &profile)
+	profile.Base = me.getBaseTemplate(path)
+	profile.Navigation = navigation(lang.String())
+	return me.wrapTemplatePage(path, page_data.Content{
+		LanguageTag: lang.String(),
+		Path:        "/",
+		Title:       "Alexander Savinykh · " + profile.Roles,
+		Description: profile.Intro,
+		Content:     template.HTML(executeTemplateFile("pages/html/templates/profile.html", profile)),
+	})
+}
+
+func (me *webHtmlGoals) renderDiaryPage(lang language.Tag, goalRecords []db_objects.GoalRow) string {
 	var langPath = webStaticGoals{}.getLanguagePath(lang)
 	var data = page_data.GoalList{Base: me.getBaseTemplate(langPath)}
 	for _, goalRecord := range goalRecords {
@@ -32,7 +48,8 @@ func (me *webHtmlGoals) renderHomePage(lang language.Tag) string {
 	var content = executeTemplateFile("pages/html/templates/goalList.html", data)
 	return me.wrapTemplatePage(langPath, page_data.Content{
 		LanguageTag: lang.String(),
-		Title:       base.JOURNALS_TITLE,
+		Path:        "/diary/",
+		Title:       navigation(lang.String()).Diary,
 		Content:     template.HTML(content),
 	})
 }
@@ -63,6 +80,7 @@ func (me *webHtmlGoals) renderGoalPage(lang language.Tag, goalId int64) string {
 	return me.wrapTemplatePage(langPath, page_data.Content{
 		LanguageTag: lang.String(),
 		Title:       goalRecord.GetTranslatedTitle(lang),
+		Path:        fmt.Sprintf("/personal-goals/%d.html", goalId),
 		Content:     template.HTML(content),
 	})
 }
@@ -109,6 +127,7 @@ func (me *webHtmlGoals) renderGoalPostPage(lang language.Tag, goalId int64, date
 	return me.wrapTemplatePage(langPath, page_data.Content{
 		LanguageTag: lang.String(),
 		Title:       pageTitle,
+		Path:        fmt.Sprintf("/personal-goals/%d/%d.html", goalId, dateTime.Unix()),
 		Description: pageDescription,
 		Content:     template.HTML(content),
 	})
@@ -118,14 +137,22 @@ func (me *webHtmlGoals) wrapTemplatePage(langPath string, content page_data.Cont
 	if content.Description == "" {
 		content.Description = content.Title
 	}
-	headerContent := content
-	headerContent.Base = me.getBaseTemplate(langPath)
-	htmlHeader := executeTemplateFile("pages/html/templates/header.html", headerContent)
+	content.Base = me.getBaseTemplate(langPath)
+	content.Navigation = navigation(content.LanguageTag)
+	content.PublicURL = webStaticGoals{}.getPublicBaseUrl()
+	content.Header = template.HTML(executeTemplateFile("pages/html/templates/header.html", content))
+	return executeTemplateFile("pages/html/templates/template.html", content)
+}
 
-	pageContent := content
-	pageContent.Base = me.getBaseTemplate(langPath)
-	pageContent.Header = template.HTML(htmlHeader)
-	return executeTemplateFile("pages/html/templates/template.html", pageContent)
+func navigation(lang string) page_data.Navigation {
+	switch lang {
+	case "de":
+		return page_data.Navigation{Home: "Startseite", Projects: "Projekte", Diary: "Tagebuch", InteractiveDiary: "Interaktives Tagebuch", Contact: "Kontakt", Menu: "Menü"}
+	case "ru":
+		return page_data.Navigation{Home: "Главная", Projects: "Проекты", Diary: "Дневник", InteractiveDiary: "Интерактивный дневник", Contact: "Контакты", Menu: "Меню"}
+	default:
+		return page_data.Navigation{Home: "Home", Projects: "Projects", Diary: "Personal Diary", InteractiveDiary: "Interactive diary", Contact: "Contact", Menu: "Menu"}
+	}
 }
 
 func (me *webHtmlGoals) getBaseTemplate(langPath string) page_data.Base {

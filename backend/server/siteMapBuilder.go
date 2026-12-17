@@ -53,6 +53,9 @@ func (me *siteMapBuilder) createItem(newFilePath string, directory os.DirEntry, 
 	var oldFilePath = me.oldFilesPath + "/" + relativePath
 	var haveChange = !gophers.CheckTextFilesEqual(oldFilePath, newFilePath)
 	var url = me.webPath + "/" + relativePath
+	if strings.HasSuffix(url, "/index.html") {
+		url = strings.TrimSuffix(url, "index.html")
+	}
 	var item = &sitemap.SitemapItem{
 		Loc:        url,
 		Priority:   me.getDefaultPriority(),

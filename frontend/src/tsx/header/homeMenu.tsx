@@ -1,4 +1,4 @@
-import { Activity, Search, Settings } from 'react-feather';
+import { Activity, Search, Settings, User } from 'react-feather';
 import { NavLink } from 'react-router';
 import { useEffect, useState } from 'react';
 import { apiClient } from '../../typescript/apiClient';
@@ -12,6 +12,13 @@ export function HomeMenu() {
 
 	return (
 		<div style={{ display: 'flex', gap: 5, flexDirection: 'column', width: 160 }}>
+			<a
+				href='/'
+				className='ms-btn ms-outline'
+				style={{ display: 'flex', alignItems: 'center', gap: 5, padding: 5 }}
+			>
+				<User /> Portfolio
+			</a>
 			<NavLink
 				to='/settings'
 				className='ms-btn ms-outline'

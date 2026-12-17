@@ -50,15 +50,20 @@ func (me *webStaticGoals) generate(lang language.Tag) {
 	var path = me.folder + me.getLanguagePath(lang)
 	gophers.AssertError(os.MkdirAll(path, file_mode.USER_RWX))
 
-	var homePageText = me.renderer.renderHomePage(lang)
-	gophers.WriteTextFile(path+"/index.html", me.formatHtml(homePageText))
-
 	var goals = me.db.getGoals()
+	me.generateIndexes(lang, goals)
 	var goalsPath = path + "/personal-goals"
 	gophers.AssertError(os.MkdirAll(goalsPath, file_mode.USER_RWX))
 	for _, goal := range goals {
 		me.generateGoal(lang, goalsPath, goal)
 	}
+}
+
+func (me *webStaticGoals) generateIndexes(lang language.Tag, goals []db_objects.GoalRow) {
+	path := me.folder + me.getLanguagePath(lang)
+	gophers.AssertError(os.MkdirAll(path+"/diary", file_mode.USER_RWX))
+	gophers.WriteTextFile(path+"/index.html", me.formatHtml(me.renderer.renderProfilePage(lang)))
+	gophers.WriteTextFile(path+"/diary/index.html", me.formatHtml(me.renderer.renderDiaryPage(lang, goals)))
 }
 
 func (me *webStaticGoals) generateGoal(lang language.Tag, goalsPath string, goal db_objects.GoalRow) {

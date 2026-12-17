@@ -1,0 +1,37 @@
+{
+	"Roles": "Full-Stack-Entwickler · Spezialist für KI-Automatisierung · DevOps-Engineer",
+	"Intro": "Ich entwickle Webanwendungen und betreibe die Infrastruktur dahinter. Ein Einplatinencomputer in meinem Heimlabor erstellt aus meinen Tagebucheinträgen eine Website in drei Sprachen.",
+	"Expertise": "Meine Schwerpunkte",
+	"Skills": [
+		{
+			"Title": "Full-Stack-Entwicklung",
+			"Detail": "Ich entwickle React-Oberflächen mit TypeScript und verbinde sie über Go-APIs mit PostgreSQL."
+		},
+		{
+			"Title": "KI-Automatisierung",
+			"Detail": "Ich nutze Sprachmodelle, um Titel vorzuschlagen und Tagebucheinträge ins Englische und Deutsche zu übersetzen."
+		},
+		{
+			"Title": "DevOps",
+			"Detail": "Ich betreibe ARM64-Container auf Kubernetes und automatisiere Backups und die Wiederherstellung von Diensten."
+		}
+	],
+	"Source": "Quellcode auf GitHub",
+	"Connection": "In meinem Heimlabor läuft das Backend, das regelmäßig neue Beiträge veröffentlicht. GitHub Pages liefert die fertigen HTML-Seiten aus. So bleibt die Website auch erreichbar, wenn das Heimlabor offline ist.",
+	"Work": [
+		{
+			"Title": "Personal Website",
+			"Stack": "Go · React · TypeScript · PostgreSQL",
+			"Detail": "Ich habe ein Tagebuch mit Suchfunktion und Editor in React entwickelt. Das Go-Backend erstellt aus Beiträgen, generierten Titeln und Übersetzungen statische Seiten. Jeder Beitrag hat pro Sprache einen festen Link.",
+			"URL": "https://github.com/hinst/hinst-website"
+		},
+		{
+			"Title": "Orange Pi Kubernetes",
+			"Stack": "K3s · ARM64 · Helmfile · Uptime Kuma · n8n",
+			"Detail": "Auf einem Orange Pi Zero 2W betreibe ich einen K3s-Cluster mit einem Knoten. Helmfile macht die Bereitstellung reproduzierbar. Uptime Kuma prüft die Verfügbarkeit der Dienste und n8n führt Abläufe zur Wiederherstellung aus.",
+			"URL": "https://github.com/hinst/orange-pi-kubernetes"
+		}
+	],
+	"Journals": "Hier finden Sie meine beiden Tagebücher Coding Journey und Riding Two Wheels.",
+	"ContactText": "Sie finden mich auf GitHub."
+}

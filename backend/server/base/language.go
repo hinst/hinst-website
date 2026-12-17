@@ -8,8 +8,6 @@ import (
 	"golang.org/x/text/language/display"
 )
 
-const JOURNALS_TITLE = "Journals"
-
 var SupportedLanguages = []language.Tag{language.Russian, language.English, language.German}
 var SupportedLanguagesMatcher = language.NewMatcher(SupportedLanguages)
 
