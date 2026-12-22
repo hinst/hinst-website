@@ -84,7 +84,7 @@
 	<!---->
 	{{template "favicon-link" .}}
 	{{if eq .Path "/"}}
-	<nav class="profile-links">
+	<nav style="display: flex; flex-wrap: wrap; gap: 5px 1rem; margin-left: 1rem">
 		<a href="#projects">{{.Projects}}</a>
 		<a href="{{.WebPath}}{{.LangPath}}/diary/">{{.Diary}}</a>
 		<a href="#contact">{{.Contact}}</a>

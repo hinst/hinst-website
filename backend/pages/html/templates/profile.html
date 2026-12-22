@@ -1,6 +1,15 @@
-<main class="profile">
+<main
+	style="
+		width: min(100%, 960px);
+		margin: 0 auto;
+		padding: 0 clamp(4px, 2vw, 24px) 2rem;
+		box-sizing: border-box;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	"
+>
 	<header>
-		<img src="{{.WebPath}}/static/images/favicon.png" width="128" height="128" alt="" />
+		<img src="{{.WebPath}}/static/images/favicon.png" width="128" height="128" alt="" style="border-radius: 50%" />
 		<div>
 			<h1>Alexander Savinykh</h1>
 			<strong>{{.Roles}}</strong>
@@ -10,7 +19,7 @@
 
 	<section>
 		<h2>{{.Expertise}}</h2>
-		<div class="skills">
+		<div style="--columns: 3">
 			{{range .Skills}}
 			<div>
 				<h3>{{.Title}}</h3>
@@ -23,13 +32,27 @@
 	<section id="projects">
 		<h2>{{.Projects}}</h2>
 		<p>{{.Connection}}</p>
-		<div class="projects">
+		<div>
 			{{range .Work}}
-			<article class="ms-card ms-border ms-bg-light">
+			<article
+				class="ms-card ms-border ms-bg-light"
+				style="
+					display: flex;
+					flex-direction: column;
+					align-items: flex-start;
+					margin: 1rem 0 0;
+					padding: 1rem;
+				"
+			>
 				<h3>{{.Title}}</h3>
-				<small>{{.Stack}}</small>
-				<p>{{.Detail}}</p>
-				<a href="{{.URL}}" class="ms-btn ms-outline" aria-label="{{$.Source}} · {{.Title}}">{{$.Source}} ↗</a>
+				<small style="font-family: monospace; margin: 0.25rem 0">{{.Stack}}</small>
+				<p style="margin-bottom: 1rem">{{.Detail}}</p>
+				<a
+					href="{{.URL}}"
+					class="ms-btn ms-outline"
+					style="margin-top: auto"
+					aria-label="{{$.Source}} · {{.Title}}"
+				>{{$.Source}} ↗</a>
 			</article>
 			{{end}}
 		</div>
