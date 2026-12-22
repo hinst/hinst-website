@@ -3,7 +3,7 @@
 }
 :8081 {
 	handle {
-		root * ./saved-goals/static
+		root * ./static
 		file_server
 		try_files {path}
 	}
